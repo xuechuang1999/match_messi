@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-06-19T18:46:28",
+  "definition": "A match is counted when Messi's team was trailing immediately before a goal and that goal made the score level. One match is classified as Messi if any such equalizer was scored by Messi; otherwise teammate; otherwise own_goal.",
+  "totals": {
+    "listed_matches": 1528,
+    "played_matches": 1187,
+    "analysed_matches": 1151,
+    "skipped_no_game_id": 0,
+    "skipped_unknown_side": 3,
+    "skipped_fetch_or_empty": 0,
+    "skipped_score_mismatch": 33,
+    "trailing_equalized_matches": 232,
+    "messi_equalizer_matches": 81,
+    "teammate_equalizer_matches": 145,
+    "own_goal_equalizer_matches": 6
+  },
+  "percentages": {
+    "messi_equalizer_share": 34.91,
+    "teammate_equalizer_share": 62.5,
+    "own_goal_equalizer_share": 2.59
+  },
+  "unknown_non_goal_icons": {
+    "https://sd.qunliao.info/fastdfs7/M00/BC/D3/rBUBsmcM2ROAah4qAAAK1pvVCc4786.png": 1138,
+    "https://img.dongqiudi.com/soccer/data/logo/event/HT.png": 274,
+    "https://sd.qunliao.info/fastdfs3/M00/B9/3E/ChOxM1xGg02AL8TeAAAE1p6R8m4139.png": 1105,
+    "https://sd.qunliao.info/fastdfs4/M00/C8/60/ChMf8FxtCcuAJuluAAAIPutkzyw449.png": 825,
+    "https://sd.qunliao.info/fastdfs7/M00/BC/D3/rBUBsmcM2P2ARq6KAAAKs2dynu4257.png": 1138,
+    "https://sd.qunliao.info/fastdfs7/M00/79/74/rBUBsmZYGiCANNp1AAAFlodTyIk351.png": 54,
+    "https://sd.qunliao.info/fastdfs7/M00/BC/D2/rBUBsmcM2NaAPr9FAAACZehc5Fk071.png": 115,
+    "https://sd.qunliao.info/fastdfs7/M00/C1/02/rBUC6GcM2SiAIun8AAADLFMWSvE755.png": 111,
+    "https://sd.qunliao.info/fastdfs4/M00/C8/7A/ChNLklx1KiiAKBAOAAAHCpKLVGk952.png": 15,
+    "https://sd.qunliao.info/fastdfs4/M00/C8/DD/ChNLklyPLpuAEmgpAAAJOegKiJs321.png": 15
+  }
+}
