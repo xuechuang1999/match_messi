@@ -293,6 +293,7 @@ def write_outputs(
     summary: dict[str, Any],
     equalizer_matches: list[dict[str, Any]],
     go_ahead_matches: list[dict[str, Any]],
+    messi_go_ahead_then_extension_matches: list[dict[str, Any]],
     leading_matches: list[dict[str, Any]],
     out_dir: Path,
 ) -> None:
@@ -340,6 +341,30 @@ def write_outputs(
         writer.writeheader()
         for row in sorted(go_ahead_matches, key=lambda item: str(item.get("date") or "")):
             writer.writerow({key: row.get(key, "") for key in go_ahead_columns})
+
+    combo_columns = [
+        "match_id",
+        "date",
+        "competition",
+        "team_A",
+        "team_B",
+        "final_score",
+        "messi_side",
+        "messi_go_ahead_minutes",
+        "messi_extension_minutes",
+        "messi_extension_scorers",
+        "event_score",
+    ]
+    with (out_dir / "messi_go_ahead_then_extension_matches.csv").open(
+        "w", newline="", encoding="utf-8-sig"
+    ) as file:
+        writer = csv.DictWriter(file, fieldnames=combo_columns)
+        writer.writeheader()
+        for row in sorted(
+            messi_go_ahead_then_extension_matches,
+            key=lambda item: str(item.get("date") or ""),
+        ):
+            writer.writerow({key: row.get(key, "") for key in combo_columns})
 
     leading_columns = [
         "match_id",
@@ -411,6 +436,8 @@ def main() -> None:
         "messi_go_ahead_goals": 0,
         "teammate_go_ahead_goals": 0,
         "own_goal_go_ahead_goals": 0,
+        "messi_go_ahead_then_extension_matches": 0,
+        "messi_go_ahead_then_extension_goals": 0,
         "leading_extended_matches": 0,
         "messi_leading_extension_matches": 0,
         "teammate_leading_extension_matches": 0,
@@ -422,6 +449,7 @@ def main() -> None:
     }
     equalizer_rows: list[dict[str, Any]] = []
     go_ahead_rows: list[dict[str, Any]] = []
+    messi_go_ahead_then_extension_rows: list[dict[str, Any]] = []
     leading_rows: list[dict[str, Any]] = []
     skipped_rows: list[dict[str, Any]] = []
     unknown_icons: dict[str, int] = {}
@@ -549,6 +577,40 @@ def main() -> None:
                 )
 
             lead_extenders = analysed["lead_extenders"]
+            messi_go_aheads = [
+                goal for goal in go_ahead_goals if goal["scorer_class"] == "messi"
+            ]
+            messi_extensions_after_go_ahead: list[dict[str, Any]] = []
+            if messi_go_aheads:
+                first_messi_go_ahead_key = min(goal["minute_key"] for goal in messi_go_aheads)
+                messi_extensions_after_go_ahead = [
+                    goal
+                    for goal in lead_extenders
+                    if goal["scorer_class"] == "messi" and goal["minute_key"] > first_messi_go_ahead_key
+                ]
+            if messi_extensions_after_go_ahead:
+                totals["messi_go_ahead_then_extension_matches"] += 1
+                totals["messi_go_ahead_then_extension_goals"] += len(messi_extensions_after_go_ahead)
+                messi_go_ahead_then_extension_rows.append(
+                    {
+                        "match_id": row.get("match_id"),
+                        "date": row.get("start_play"),
+                        "competition": row.get("competition_name"),
+                        "team_A": row.get("team_A_name"),
+                        "team_B": row.get("team_B_name"),
+                        "final_score": f'{row.get("fs_A")}-{row.get("fs_B")}',
+                        "messi_side": messi_side,
+                        "messi_go_ahead_minutes": ";".join(goal["minute"] for goal in messi_go_aheads),
+                        "messi_extension_minutes": ";".join(
+                            goal["minute"] for goal in messi_extensions_after_go_ahead
+                        ),
+                        "messi_extension_scorers": ";".join(
+                            goal["person"] for goal in messi_extensions_after_go_ahead
+                        ),
+                        "event_score": analysed["score_from_events"],
+                    }
+                )
+
             if lead_extenders:
                 totals["leading_extended_matches"] += 1
                 totals["leading_extension_goals"] += len(lead_extenders)
@@ -586,6 +648,8 @@ def main() -> None:
     total_equalized = totals["trailing_equalized_matches"]
     total_go_ahead = totals["go_ahead_matches"]
     total_go_ahead_goals = totals["go_ahead_goals"]
+    total_messi_go_ahead = totals["messi_go_ahead_matches"]
+    total_messi_go_ahead_goals = totals["messi_go_ahead_goals"]
     total_leading_extended = totals["leading_extended_matches"]
     total_leading_extension_goals = totals["leading_extension_goals"]
     summary = {
@@ -630,6 +694,16 @@ def main() -> None:
             )
             if total_go_ahead_goals
             else 0.0,
+            "messi_go_ahead_then_extension_match_share_of_messi_go_ahead": round(
+                totals["messi_go_ahead_then_extension_matches"] / total_messi_go_ahead * 100, 2
+            )
+            if total_messi_go_ahead
+            else 0.0,
+            "messi_go_ahead_then_extension_goal_share_of_messi_go_ahead_goals": round(
+                totals["messi_go_ahead_then_extension_goals"] / total_messi_go_ahead_goals * 100, 2
+            )
+            if total_messi_go_ahead_goals
+            else 0.0,
             "messi_leading_extension_match_share": round(
                 totals["messi_leading_extension_matches"] / total_leading_extended * 100, 2
             )
@@ -663,7 +737,14 @@ def main() -> None:
         },
         "unknown_non_goal_icons": unknown_icons,
     }
-    write_outputs(summary, equalizer_rows, go_ahead_rows, leading_rows, out_dir)
+    write_outputs(
+        summary,
+        equalizer_rows,
+        go_ahead_rows,
+        messi_go_ahead_then_extension_rows,
+        leading_rows,
+        out_dir,
+    )
     (out_dir / "skipped_matches.json").write_text(
         json.dumps(skipped_rows, ensure_ascii=False, indent=2),
         encoding="utf-8",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-19T19:41:21",
+  "generated_at": "2026-06-19T20:12:15",
   "definition": "A match is counted when Messi's team was trailing immediately before a goal and that goal made the score level. One match is classified as Messi if any such equalizer was scored by Messi; otherwise teammate; otherwise own_goal. Leading extension means Messi's team was already leading immediately before a goal by Messi's team, and that goal increased the lead.",
   "totals": {
     "listed_matches": 1528,
@@ -21,6 +21,8 @@
     "messi_go_ahead_goals": 324,
     "teammate_go_ahead_goals": 671,
     "own_goal_go_ahead_goals": 33,
+    "messi_go_ahead_then_extension_matches": 121,
+    "messi_go_ahead_then_extension_goals": 165,
     "leading_extended_matches": 599,
     "messi_leading_extension_matches": 352,
     "teammate_leading_extension_matches": 241,
@@ -40,6 +42,8 @@
     "messi_go_ahead_goal_share": 31.52,
     "teammate_go_ahead_goal_share": 65.27,
     "own_goal_go_ahead_goal_share": 3.21,
+    "messi_go_ahead_then_extension_match_share_of_messi_go_ahead": 39.29,
+    "messi_go_ahead_then_extension_goal_share_of_messi_go_ahead_goals": 50.93,
     "messi_leading_extension_match_share": 58.76,
     "teammate_leading_extension_match_share": 40.23,
     "own_goal_leading_extension_match_share": 1.0,
@@ -48,10 +52,10 @@
     "own_goal_leading_extension_goal_share": 2.38
   },
   "unknown_non_goal_icons": {
-    "https://sd.qunliao.info/fastdfs3/M00/B9/3E/ChOxM1xGg02AL8TeAAAE1p6R8m4139.png": 1105,
-    "https://sd.qunliao.info/fastdfs7/M00/BC/D3/rBUBsmcM2P2ARq6KAAAKs2dynu4257.png": 1138,
     "https://sd.qunliao.info/fastdfs4/M00/C8/60/ChMf8FxtCcuAJuluAAAIPutkzyw449.png": 825,
     "https://sd.qunliao.info/fastdfs7/M00/BC/D3/rBUBsmcM2ROAah4qAAAK1pvVCc4786.png": 1138,
+    "https://sd.qunliao.info/fastdfs7/M00/BC/D3/rBUBsmcM2P2ARq6KAAAKs2dynu4257.png": 1138,
+    "https://sd.qunliao.info/fastdfs3/M00/B9/3E/ChOxM1xGg02AL8TeAAAE1p6R8m4139.png": 1105,
     "https://img.dongqiudi.com/soccer/data/logo/event/HT.png": 274,
     "https://sd.qunliao.info/fastdfs7/M00/79/74/rBUBsmZYGiCANNp1AAAFlodTyIk351.png": 54,
     "https://sd.qunliao.info/fastdfs7/M00/BC/D2/rBUBsmcM2NaAPr9FAAACZehc5Fk071.png": 115,
